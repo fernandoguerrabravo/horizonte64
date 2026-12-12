@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Club Horizonte 64 — La comunidad de los juegos retro latinos</title>
+  <meta name="description" content="Únete gratis al Club Horizonte 64: juega cada juego nuevo una semana antes, participa en retos de puntaje y vota la próxima ciudad.">
+  <meta property="og:title" content="Club Horizonte 64">
+  <meta property="og:description" content="La comunidad de los juegos retro latinos. Gratis. Juega cada estreno una semana antes.">
+  <meta property="og:image" content="https://h64.cl/img/brand/club-portada.jpg">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261026">
+  <style>
+    /* Estilos propios de la página del Club (el resto viene de style.css) */
+    .club-titulo { font-family: "Press Start 2P", monospace; line-height: 1.25; margin: 0 0 18px; font-size: clamp(26px, 4.4vw, 46px); color: var(--cream); text-shadow: 4px 4px 0 var(--black); }
+    .club-titulo b { display: block; color: var(--yellow); font-weight: normal; }
+    .club-bajada { font-size: 26px; line-height: 1.3; margin: 0 0 26px; max-width: 34ch; }
+    .club-bajada strong { color: var(--yellow); font-weight: normal; }
+    .club-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+    .club-cta .btn { font-size: 15px; padding: 18px 26px; }
+    .club-nota { font-size: 20px; opacity: 0.8; }
+    .club-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .club-lista { list-style: none; margin: 0; padding: 18px 22px 22px; display: grid; gap: 16px; }
+    .club-lista li { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; font-size: 22px; line-height: 1.25; }
+    .club-lista li img { width: 48px; height: auto; justify-self: center; image-rendering: pixelated; }
+    .club-lista strong { color: var(--yellow); font-weight: normal; display: block; font-size: 24px; }
+    .window-cream .club-lista strong { color: var(--red); }
+    .club-estrenos li { grid-template-columns: 120px 1fr; }
+    .club-fecha { font-family: "Press Start 2P", monospace; font-size: 12px; line-height: 1.6; background: var(--yellow); color: var(--black); padding: 8px 6px; text-align: center; border: 3px solid var(--black); }
+    .club-pasos { counter-reset: paso; }
+    .club-pasos li { grid-template-columns: 56px 1fr; }
+    .club-pasos li::before { counter-increment: paso; content: counter(paso); font-family: "Press Start 2P", monospace; font-size: 22px; color: var(--black); background: var(--cyan); border: 3px solid var(--black); width: 48px; height: 48px; display: grid; place-items: center; justify-self: center; }
+    .club-final { text-align: center; padding: 28px 22px 32px; }
+    .club-final p { font-size: 26px; margin: 0 0 22px; }
+    .club-final .sprites-fila { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin-bottom: 22px; flex-wrap: wrap; }
+    .club-final .sprites-fila img { height: 56px; width: auto; image-rendering: pixelated; }
+    @media (max-width: 700px) {
+      .club-bajada { font-size: 22px; }
+      .club-lista li { font-size: 20px; }
+      .club-estrenos li { grid-template-columns: 96px 1fr; }
+      .club-fecha { font-size: 10px; }
+    }
+    .club-video { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 28px; align-items: center; padding: 22px; }
+    .club-video video { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; background: #000; border: 3px solid var(--black); }
+    .club-video p { font-size: 24px; line-height: 1.35; margin: 0 0 20px; }
+    @media (max-width: 700px) { .club-video { grid-template-columns: 1fr; } .club-video video { max-width: 320px; margin: 0 auto; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../">
+      <img src="../img/brand/isotipo.png" alt="" width="141" height="144">
+      <span>HORIZONTE <b>64</b></span>
+    </a>
+    <nav>
+      <a href="../">Inicio</a>
+      <a href="#beneficios">Beneficios</a>
+      <a class="nav-donar" href="https://flycrew.com/club-horizonte64-juegos-retro-latin-8323/register">Unirme</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Portada del Club -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="club-titulo">CLUB<b>HORIZONTE 64</b></h1>
+        <p class="club-bajada">La comunidad de los juegos retro latinos. <strong>Juega cada estreno una semana antes</strong> que nadie, rompe récords y elige la próxima ciudad.</p>
+        <div class="club-cta">
+          <a class="btn btn-yellow" href="https://flycrew.com/club-horizonte64-juegos-retro-latin-8323/register">Unirme gratis <span aria-hidden="true">&gt;</span></a>
+          <span class="club-nota">Solo tu correo. Sin pagos.</span>
+        </div>
+      </div>
+
+      <div class="window hero-window">
+        <div class="window-bar">
+          <span>CLUB.EXE</span>
+          <span class="window-buttons" aria-hidden="true"><i></i><i></i><i>×</i></span>
+        </div>
+        <div class="scene">
+          <video class="isla" autoplay muted loop playsinline preload="auto" poster="../img/brand/isla-poster.jpg"
+                 aria-label="Paisaje pixel art: olas rompiendo en la playa al atardecer, una palmera y un cofre del tesoro">
+            <source src="../img/brand/isla.mp4" type="video/mp4">
+          </video>
+          <picture class="mascota">
+            <source srcset="../img/brand/h64-mascota.png" media="(prefers-reduced-motion: reduce)">
+            <img src="../img/brand/h64-mascota.webp" alt="La mascota de Horizonte 64 saluda" width="126" height="200">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <section class="section">
+      <div class="window">
+        <div class="window-bar">
+          <span>SE_VIENE.MP4</span>
+          <span class="window-buttons" aria-hidden="true"><i></i><i></i><i>×</i></span>
+        </div>
+        <div class="club-video">
+          <video controls playsinline muted loop preload="metadata" poster="../img/brand/club-trailer-poster.jpg">
+            <source src="../img/brand/club-trailer.mp4" type="video/mp4">
+          </video>
+          <div>
+            <p>Más de 30 juegos de arcade con volcanes, salares, mercados, ríos y ciudades de Latinoamérica. <strong style="color:var(--yellow);font-weight:normal">Uno nuevo cada dos semanas</strong>, y los del Club los juegan primero.</p>
+            <a class="btn btn-yellow" href="https://flycrew.com/club-horizonte64-juegos-retro-latin-8323/register">Unirme gratis <span aria-hidden="true">&gt;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="section">
+      <h2 class="section-title"><img class="pixel" src="../img/brand/icon-comunidad.png" alt="" width="48" height="41"> El Club</h2>
+      <div class="club-grid">
+        <div class="window">
+          <div class="window-bar">
+            <span>BENEFICIOS.EXE</span>
+            <span class="window-buttons" aria-hidden="true"><i></i><i></i><i>×</i></span>
+          </div>
+          <ul class="club-lista">
+            <li><img src="../img/brand/sprite-llave.png" alt=""><span><strong>Preestreno</strong>Juegas cada juego nuevo una semana antes que el resto.</span></li>
+            <li><img src="../img/brand/sprite-moneda.png" alt=""><span><strong>Retos de puntaje</strong>Tabla de récords de la comunidad en cada estreno.</span></li>
+            <li><img src="../img/brand/sprite-heroe.png" alt=""><span><strong>Tú decides</strong>Vota la próxima ciudad o el próximo clásico.</span></li>
+            <li><img src="../img/brand/sprite-robot.png" alt=""><span><strong>Detrás de escena</strong>Cómo se hace cada juego, paso a paso.</span></li>
+            <li><img src="../img/brand/sprite-gema.png" alt=""><span><strong>Sorpresas</strong>Juegos del archivo solo para miembros.</span></li>
+          </ul>
+        </div>
+
+        <div class="window window-cream">
+          <div class="window-bar">
+            <span>ESTRENOS.TXT</span>
+            <span class="window-buttons" aria-hidden="true"><i></i><i></i><i>×</i></span>
+          </div>
+          <ul class="club-lista club-estrenos">
+            <li><span class="club-fecha">8 ENE</span><span><strong>Ladrillazo</strong>Rompe muros por 10 países de Latinoamérica.</span></li>
+            <li><span class="club-fecha">22 ENE</span><span><strong>Corvo</strong>Un comando moderno por Latam.</span></li>
+            <li><span class="club-fecha">5 FEB</span><span><strong>Gran Premio de América</strong>Fórmula por 8 lugares de Latam.</span></li>
+            <li><span class="club-fecha">CADA 2 SEM</span><span><strong>Y muchos más</strong>Un juego nuevo cada dos viernes. Los del Club, una semana antes.</span></li>
+          </ul>
+        </div>
+
+        <div class="window">
+          <div class="window-bar">
+            <span>COMO_ENTRAR.TXT</span>
+            <span class="window-buttons" aria-hidden="true"><i></i><i></i><i>×</i></span>
+          </div>
+          <ul class="club-lista club-pasos">
+            <li><span><strong>Regístrate gratis</strong>Solo con tu nombre y tu correo.</span></li>
+            <li><span><strong>Te avisamos</strong>Cada estreno te llega antes que a nadie.</span></li>
+            <li><span><strong>Juega y compite</strong>Desde tu celular, con un dedo y sin descargar nada.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="window">
+        <div class="window-bar">
+          <span>LISTO.EXE</span>
+          <span class="window-buttons" aria-hidden="true"><i></i><i></i><i>×</i></span>
+        </div>
+        <div class="club-final">
+          <div class="sprites-fila" aria-hidden="true">
+            <img src="../img/brand/sprite-nave.png" alt="">
+            <img src="../img/brand/sprite-tanque.png" alt="">
+            <img src="../img/brand/sprite-heroe.png" alt="">
+            <img src="../img/brand/sprite-robot.png" alt="">
+            <img src="../img/brand/sprite-corazon.png" alt="">
+          </div>
+          <p>¿Te sumas? El primer preestreno es el <strong style="color:var(--yellow);font-weight:normal">1 de enero</strong>.</p>
+          <a class="btn btn-yellow" href="https://flycrew.com/club-horizonte64-juegos-retro-latin-8323/register">Unirme gratis <span aria-hidden="true">&gt;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <img class="footer-logo" src="../img/brand/logo.png" alt="Horizonte 64 Software" width="462" height="237">
+      <nav class="footer-links" aria-label="Enlaces">
+        <h3>Enlaces</h3>
+        <a href="../">Inicio</a>
+        <a href="https://flycrew.com/club-horizonte64-juegos-retro-latin-8323/register">Unirme al Club</a>
+        <a href="https://www.paypal.com/donate/?hosted_button_id=FL6JWZ4HK2452" target="_blank" rel="noopener">Donar con PayPal</a>
+      </nav>
+    </div>
+    <p class="copyright">© <span id="year">2026</span> Horizonte 64 Software<br>Hecho en LATAM con 8 bits y café</p>
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
