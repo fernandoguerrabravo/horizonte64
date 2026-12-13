@@ -34,7 +34,7 @@
     <section id="inicio" class="hero">
       <div class="hero-text">
         <h1><img class="hero-logo" src="img/brand/logo.png" alt="Horizonte 64 Software — Juegos hechos en LATAM" width="462" height="237"></h1>
-        <a class="btn btn-blue" href="#juegos">Primer estreno: 8 de enero <span aria-hidden="true">&gt;</span></a>
+        <a class="btn btn-blue" href="#juegos">Jugar ahora <span aria-hidden="true">&gt;</span></a>
         <a class="hero-donar" href="https://www.paypal.com/donate/?hosted_button_id=FL6JWZ4HK2452" target="_blank" rel="noopener" title="Donar con PayPal"><svg class="corazon" viewBox="0 0 7 6" width="14" height="12" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/></svg> <span>Invítanos un café</span></a>
       </div>
 
@@ -94,13 +94,38 @@
            Las tarjetas y las carpetas juegos/* están en el historial de git (commit f214637):
            para estrenar uno, restaura su carpeta con "git checkout f214637 -- juegos/<nombre>"
            y copia su <article class="window game"> desde ese commit. -->
+      <div class="games">
+        <article class="window game">
+          <div class="window-bar">
+            <span>RIOS.EXE</span>
+            <span class="window-buttons" aria-hidden="true"><i></i><i></i><i>×</i></span>
+          </div>
+          <a class="game-cover" href="juegos/rios-de-america/">
+            <img src="img/rios-cover.webp" alt="Un jet amarillo sube por un río que cruza América, de los glaciares de la Patagonia a una pirámide maya en la selva" loading="lazy" width="768" height="1152">
+            <img class="game-logo" src="img/rios-logo.webp" alt="RÍOS DE AMÉRICA" loading="lazy">
+          </a>
+          <div class="game-body">
+            <dl class="stats">
+              <div><dt>Género</dt><dd>Shooter de río</dd></div>
+              <div><dt>Jugadores</dt><dd>01</dd></div>
+              <div><dt>Estado</dt><dd class="ready">¡Disponible!</dd></div>
+            </dl>
+            <p>Patrulla aérea por 8 ríos de América, de sur a norte: el Baker en la Patagonia, el Paraná y las cataratas del Iguazú, el Pilcomayo en el Chaco, el Urubamba en el Valle Sagrado, el Amazonas, el Orinoco de los tepuyes, el Magdalena y el Usumacinta de los mayas. Vuela los puentes, dispara a barcos, helicópteros y jets, y carga combustible antes de quedarte seco. Se juega con un dedo o con el teclado.</p>
+            <div class="game-actions">
+              <a class="btn btn-blue" href="juegos/rios-de-america/">Jugar <span aria-hidden="true">&gt;</span></a>
+              <button class="btn btn-red" type="button" data-trailer="img/rios-trailer.mp4" data-poster="img/rios-trailer-poster.jpg" data-vertical="1">Tráiler <span aria-hidden="true">&#9654;</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
       <div class="window intro-window">
         <div class="window-bar">
-          <span>PROXIMAMENTE.EXE</span>
+          <span>PROXIMOS.EXE</span>
           <span class="window-buttons" aria-hidden="true"><i></i><i></i><i>×</i></span>
         </div>
         <div class="intro-body">
-          <p class="intro-texto"><span class="prompt" aria-hidden="true">C:\&gt;</span> Estamos preparando la temporada. El <strong>viernes 8 de enero de 2027</strong> estrenamos el primer juego y después llega uno nuevo <strong>cada dos semanas</strong>: más de 30 juegos de arcade con paisajes de Latinoamérica, gratis y para jugar con un dedo.<span class="cursor" aria-hidden="true">_</span></p>
+          <p class="intro-texto"><span class="prompt" aria-hidden="true">C:\&gt;</span> Ya puedes jugar <strong>Ríos de América</strong>. El <strong>viernes 8 de enero de 2027</strong> llega Ladrillazo y después un juego nuevo <strong>cada dos semanas</strong>: más de 30 juegos de arcade con paisajes de Latinoamérica, gratis y para jugar con un dedo.<span class="cursor" aria-hidden="true">_</span></p>
           <ul class="intro-chips">
             <li>8 de enero</li>
             <li>Cada 2 semanas</li>
@@ -123,7 +148,7 @@
         <div class="about-body">
           <p><strong>Horizonte 64 Software</strong> es un estudio independiente de videojuegos hecho en Latinoamérica.</p>
           <p>Creamos juegos inspirados en las máquinas arcade y en los computadores de los 80 y 90: cortos, intensos y directos. Toca la pantalla y a jugar.</p>
-          <p>Todos nuestros juegos se juegan gratis desde el navegador. El primero se estrena el 8 de enero de 2027.</p>
+          <p>Todos nuestros juegos se juegan gratis desde el navegador. Ríos de América ya está disponible, y desde el 8 de enero de 2027 llega uno nuevo cada dos semanas.</p>
           <div class="donar">
             <p>¿Te gustan nuestros juegos? Invítanos un café y ayúdanos a crear el próximo.</p>
             <a class="btn btn-yellow" href="https://www.paypal.com/donate/?hosted_button_id=FL6JWZ4HK2452" target="_blank" rel="noopener">Donar con PayPal <span aria-hidden="true">&#9749;</span></a>
