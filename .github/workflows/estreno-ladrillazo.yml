@@ -1,0 +1,68 @@
+# Publica Ladrillazo el viernes 8 de enero de 2027 en la mañana (hora de Chile = UTC-3).
+# Une la rama estreno-ladrillazo a main, pide a GitHub Pages que publique y comprueba h64.cl.
+# Hay tres horarios porque GitHub a veces atrasa o se salta uno; si ya está publicado, no hace nada.
+# A mano: Actions > Estreno de Ladrillazo > Run workflow (por defecto solo prueba, sin publicar).
+name: Estreno de Ladrillazo
+on:
+  schedule:
+    - cron: "7 12 8 1 *"   # 09:07 en Chile
+    - cron: "37 13 8 1 *"  # 10:37
+    - cron: "7 16 8 1 *"   # 13:07
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar de verdad (si no, solo prueba en una rama temporal)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency: estreno-ladrillazo
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REAL: ${{ github.event_name == 'schedule' || inputs.publicar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Unir el estreno
+        id: unir
+        run: |
+          if [ "$REAL" = true ] && [ "$(TZ=America/Santiago date +%Y)" != 2027 ]; then
+            echo "Fuera de 2027: no se publica"; echo "sigue=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git merge-base --is-ancestor origin/estreno-ladrillazo HEAD; then
+            echo "El estreno ya está en main"
+          else
+            git merge --no-ff -m "Estreno de Ladrillazo (publicación programada)" origin/estreno-ladrillazo
+          fi
+          test -s juegos/ladrillazo/Build/ladrillazo.wasm.unityweb
+          grep -q 'href="juegos/ladrillazo/"' index.html
+          if [ "$REAL" = true ]; then
+            git push origin HEAD:main
+          else
+            git push origin HEAD:refs/heads/prueba-estreno
+            git push origin --delete prueba-estreno
+          fi
+          echo "sigue=si" >> "$GITHUB_OUTPUT"
+      - name: Pedir la publicación a GitHub Pages
+        if: steps.unir.outputs.sigue == 'si'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Comprobar h64.cl
+        if: steps.unir.outputs.sigue == 'si' && env.REAL == 'true'
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS "https://h64.cl/juegos/ladrillazo/?r=$i" -o /dev/null \
+              && curl -fsS "https://h64.cl/?r=$i" | grep -q 'href="juegos/ladrillazo/"'; then
+              echo "Ladrillazo está en vivo"; exit 0
+            fi
+            sleep 15
+          done
+          echo "No apareció en h64.cl"; exit 1
